@@ -8,6 +8,11 @@ import { Badge } from "@/components/ui/badge";
 import { StudioBackdrop } from "@/components/brand/studio-backdrop";
 import { TEAM, getTeamMember } from "@/lib/content";
 
+const TEAM_IMAGES: Record<string, string> = {
+  "dr-crack": "/brand/02-dr-crack-beat-production.png",
+  spaceboy: "/brand/03-spaceboy-mixing-mastering.png",
+};
+
 export function generateStaticParams() {
   return TEAM.map((m) => ({ slug: m.slug }));
 }
@@ -40,7 +45,12 @@ export default async function TeamMemberPage({
   return (
     <>
       <section className="relative overflow-hidden border-b border-border">
-        <StudioBackdrop />
+        <StudioBackdrop
+          image={TEAM_IMAGES[member.slug]}
+          fade="left"
+          opacity={0.42}
+          priority
+        />
         <div className="container py-16 md:py-20">
           <Link
             href="/#team"

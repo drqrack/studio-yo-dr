@@ -9,7 +9,11 @@ export default function AuthLayout({
 }) {
   return (
     <div className="relative flex min-h-dvh flex-col">
-      <StudioBackdrop />
+      <StudioBackdrop
+        image="/brand/08-team-dr-crack-and-spaceboy.png"
+        fade="radial"
+        opacity={0.3}
+      />
       <header className="container flex h-16 items-center">
         <Link href="/" aria-label="yo Dr. home">
           <Logo className="h-7" />

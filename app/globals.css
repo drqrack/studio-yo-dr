@@ -67,36 +67,6 @@
   .card-surface {
     @apply rounded-[20px] border border-border bg-card;
   }
-
-  /* Dark-page studio backdrop: inverted photo behind a left->right dark fade. */
-  .studio-backdrop {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .studio-backdrop::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: var(--studio-bg, url("/brand/studio-bg.jpg"));
-    background-size: cover;
-    background-position: center;
-    filter: invert(1);
-    opacity: 0.5;
-  }
-  .studio-backdrop::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      90deg,
-      hsl(var(--background)) 8%,
-      hsl(var(--background) / 0.85) 42%,
-      hsl(var(--background) / 0.35) 100%
-    );
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

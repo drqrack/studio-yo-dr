@@ -1,9 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
-  UserPlus,
-  CalendarClock,
   FileSignature,
-  Music4,
   Gift,
   Check,
   ArrowRight,
@@ -13,7 +11,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { StudioBackdrop } from "@/components/brand/studio-backdrop";
-import { Logo } from "@/components/brand/logo";
 import {
   BASE_HOURLY_PESEWAS,
   BUNDLES,
@@ -23,6 +20,11 @@ import {
 } from "@/lib/content";
 import { formatGHS } from "@/lib/pricing/money";
 
+const TEAM_IMAGES: Record<string, string> = {
+  "dr-crack": "/brand/02-dr-crack-beat-production.png",
+  spaceboy: "/brand/03-spaceboy-mixing-mastering.png",
+};
+
 export default function LandingPage() {
   return (
     <>
@@ -31,6 +33,7 @@ export default function LandingPage() {
       <MeetTheTeam />
       <Pricing />
       <Referrals />
+      <SplitSheets />
       <Bundles />
       <Faq />
       <FinalCta />
@@ -46,7 +49,12 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <StudioBackdrop />
+      <StudioBackdrop
+        image="/brand/04-vocal-booth-recording.png"
+        fade="left"
+        opacity={0.4}
+        priority
+      />
       <div className="container grid gap-10 py-20 md:grid-cols-2 md:items-center md:py-28">
         <div className="space-y-6">
           <Badge variant="outline" className="gap-1.5 py-1">
@@ -87,31 +95,19 @@ function Hero() {
         </div>
 
         <div className="relative hidden md:block">
-          <Card className="card-surface overflow-hidden p-8">
-            <div className="flex items-center justify-center py-8">
-              <Logo animated className="h-28" />
-            </div>
-            <div className="grid grid-cols-2 gap-3 text-center">
-              <Stat label="Per hour" value={formatGHS(BASE_HOURLY_PESEWAS)} />
-              <Stat label="Beat production" value="FREE" />
-              <Stat label="Engineers" value="2" />
-              <Stat label="Max discount" value="30%" />
-            </div>
-          </Card>
+          <div className="overflow-hidden rounded-[20px] border border-border shadow-2xl shadow-black/40">
+            <Image
+              src="/brand/07-booking-studio-time.png"
+              alt="Book a studio session at GH₵ 350 per hour"
+              width={1600}
+              height={1000}
+              priority
+              className="h-auto w-full"
+            />
+          </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-2xl border border-border bg-background/50 p-4">
-      <div className="text-xl font-bold text-primary">{value}</div>
-      <div className="text-xs uppercase tracking-wide text-muted-foreground">
-        {label}
-      </div>
-    </div>
   );
 }
 
@@ -119,24 +115,24 @@ function Stat({ label, value }: { label: string; value: string }) {
 function HowItWorks() {
   const steps = [
     {
-      icon: UserPlus,
       title: "Sign up & set your profile",
       body: "Create an account, complete a short profile and accept the terms. Booking opens immediately — no invite minimum.",
+      image: "/brand/step-01-sign-up.png",
     },
     {
-      icon: CalendarClock,
       title: "Pick a service & slot",
       body: "Choose production with Dr. Crack or mixing & mastering with Spaceboy, then book an available slot and pay.",
+      image: "/brand/step-02-pick-a-slot.png",
     },
     {
-      icon: FileSignature,
       title: "Agree the split sheet",
       body: "Every production has a split sheet. Review, sign, and lock it — your session can't start until it's agreed.",
+      image: "/brand/step-03-split-sheet.png",
     },
     {
-      icon: Music4,
       title: "Record & release",
       body: "Show up, make the record. Spaceboy mixes and masters so it's release-ready.",
+      image: "/brand/step-04-record-release.png",
     },
   ];
   return (
@@ -149,17 +145,26 @@ function HowItWorks() {
       </div>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((s, i) => (
-          <Card key={s.title} className="card-surface h-full">
-            <CardContent className="space-y-3 p-6">
-              <div className="flex items-center justify-between">
-                <div className="flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <s.icon className="size-5" />
-                </div>
-                <span className="font-heading text-sm text-muted-foreground">
-                  0{i + 1}
-                </span>
-              </div>
-              <h3 className="text-lg font-semibold">{s.title}</h3>
+          <Card
+            key={s.title}
+            className="card-surface group flex h-full flex-col overflow-hidden"
+          >
+            <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-background">
+              <Image
+                src={s.image}
+                alt={s.title}
+                fill
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <span className="absolute left-3 top-3 rounded-full bg-primary px-2.5 py-1 font-heading text-xs font-bold tracking-wide text-primary-foreground">
+                STEP 0{i + 1}
+              </span>
+            </div>
+            <CardContent className="flex flex-1 flex-col gap-2 p-5">
+              <h3 className="text-base font-semibold text-foreground">
+                {s.title}
+              </h3>
               <p className="text-sm text-muted-foreground">{s.body}</p>
             </CardContent>
           </Card>
@@ -183,6 +188,15 @@ function MeetTheTeam() {
         <div className="grid gap-6 md:grid-cols-2">
           {TEAM.map((m) => (
             <Card key={m.slug} className="card-surface overflow-hidden">
+              <div className="relative aspect-[16/9] w-full border-b border-border">
+                <Image
+                  src={TEAM_IMAGES[m.slug]}
+                  alt={`${m.name} — ${m.title}`}
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
               <CardContent className="space-y-5 p-7">
                 <div className="flex items-start justify-between gap-4">
                   <div>
@@ -295,34 +309,46 @@ function Referrals() {
             bookings.
           </p>
         </div>
-        <div className="grid gap-5 sm:grid-cols-3">
-          {DISCOUNT_TIERS.map((t) => {
-            const discounted = Math.round(
-              (BASE_HOURLY_PESEWAS * (100 - t.pct)) / 100,
-            );
-            return (
-              <Card key={t.invites} className="card-surface">
-                <CardContent className="space-y-3 p-6">
-                  <div className="font-heading text-4xl font-bold text-primary">
-                    {t.pct}% off
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    Invite{" "}
-                    <span className="font-semibold text-foreground">
-                      {t.invites} artists
-                    </span>
-                  </p>
-                  <div className="rounded-xl border border-border bg-background/50 px-3 py-2 text-sm">
-                    New rate:{" "}
-                    <span className="font-semibold text-foreground">
-                      {formatGHS(discounted)}
-                    </span>
-                    /hr
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+          <div className="overflow-hidden rounded-[20px] border border-border">
+            <Image
+              src="/brand/06-invite-artists-discounts.png"
+              alt="Invite artists to unlock studio discounts"
+              width={1600}
+              height={1000}
+              className="h-auto w-full"
+            />
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+            {DISCOUNT_TIERS.map((t) => {
+              const discounted = Math.round(
+                (BASE_HOURLY_PESEWAS * (100 - t.pct)) / 100,
+              );
+              return (
+                <Card key={t.invites} className="card-surface">
+                  <CardContent className="flex items-center justify-between gap-4 p-5">
+                    <div>
+                      <div className="font-heading text-3xl font-bold text-primary">
+                        {t.pct}% off
+                      </div>
+                      <p className="text-sm text-muted-foreground">
+                        Invite{" "}
+                        <span className="font-semibold text-foreground">
+                          {t.invites} artists
+                        </span>
+                      </p>
+                    </div>
+                    <div className="rounded-xl border border-border bg-background/50 px-3 py-2 text-sm">
+                      <span className="font-semibold text-foreground">
+                        {formatGHS(discounted)}
+                      </span>
+                      /hr
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
@@ -389,6 +415,49 @@ function Bundles() {
   );
 }
 
+/* ─────────────────────────── Split sheets ─────────────────────────── */
+function SplitSheets() {
+  return (
+    <section className="container py-20">
+      <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div className="order-2 space-y-5 lg:order-1">
+          <Eyebrow>Split sheets</Eyebrow>
+          <h2 className="text-3xl font-bold sm:text-4xl">
+            Agree the splits before the first take
+          </h2>
+          <p className="text-muted-foreground">
+            Every production has a split sheet. Contributors, roles and
+            percentages are set out and must total exactly 100%. Dr. Crack
+            proposes the splits, you review and sign — and the session can&apos;t
+            start until everyone has agreed.
+          </p>
+          <ul className="space-y-3">
+            {[
+              "Clear ownership for every contributor",
+              "Review, request changes, or sign with one tap",
+              "Locked, timestamped and exported to PDF for all parties",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-3 text-sm">
+                <FileSignature className="mt-0.5 size-4 shrink-0 text-primary" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="order-1 overflow-hidden rounded-[20px] border border-border lg:order-2">
+          <Image
+            src="/brand/05-split-sheet-signing.png"
+            alt="A yo Dr. split sheet with contributor percentages totalling 100%"
+            width={1600}
+            height={1000}
+            className="h-auto w-full"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ──────────────────────────────── FAQ ─────────────────────────────── */
 function Faq() {
   return (
@@ -424,7 +493,11 @@ function FinalCta() {
   return (
     <section className="container py-24">
       <Card className="card-surface relative overflow-hidden border-primary/30">
-        <StudioBackdrop />
+        <StudioBackdrop
+          image="/brand/08-team-dr-crack-and-spaceboy.png"
+          fade="radial"
+          opacity={0.5}
+        />
         <CardContent className="relative flex flex-col items-center gap-6 px-6 py-16 text-center">
           <h2 className="max-w-2xl text-3xl font-bold sm:text-4xl">
             Your next record starts with one booking.
