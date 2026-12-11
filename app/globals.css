@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* yo Dr. — dark is the default theme. Tokens derived from the brand hex. */
+    --background: 240 8% 5%; /* #0b0b0d */
+    --foreground: 0 0% 100%; /* #ffffff */
+
+    --card: 240 8% 8%; /* #121215 */
+    --card-foreground: 0 0% 100%;
+
+    --popover: 240 8% 8%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 78 100% 62%; /* #c6ff3d lime */
+    --primary-foreground: 240 8% 5%; /* ink on lime */
+
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 6% 12%;
+    --muted-foreground: 240 5% 65%; /* #a1a1aa */
+
+    --accent: 240 4% 16%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 4% 16%; /* #27272a */
+    --input: 240 4% 16%;
+    --ring: 78 100% 62%;
+
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100dvh;
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-heading tracking-tight;
+  }
+  /* Accessible focus ring everywhere. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  /* Uppercase lime "eyebrow" label. */
+  .eyebrow {
+    @apply inline-block text-xs font-semibold uppercase tracking-[0.18em] text-primary;
+  }
+
+  /* Pill buttons use rounded-full via the button variants; cards use 20px. */
+  .card-surface {
+    @apply rounded-[20px] border border-border bg-card;
+  }
+
+  /* Dark-page studio backdrop: inverted photo behind a left->right dark fade. */
+  .studio-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .studio-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--studio-bg, url("/brand/studio-bg.jpg"));
+    background-size: cover;
+    background-position: center;
+    filter: invert(1);
+    opacity: 0.5;
+  }
+  .studio-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--background)) 8%,
+      hsl(var(--background) / 0.85) 42%,
+      hsl(var(--background) / 0.35) 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

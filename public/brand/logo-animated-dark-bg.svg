@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 150" role="img" aria-label="yo Dr.">
+  <title>yo Dr.</title>
+  <style>
+    .hop { animation: hop 0.9s ease-in-out infinite; transform-origin: 72px 70px; }
+    @keyframes hop {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-9px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hop { animation: none; }
+    }
+  </style>
+  <g transform="translate(30,12)" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#c6ff3d">
+      <path d="M0 40 L22 84"/>
+      <path d="M44 40 L22 84 L8 118"/>
+      <circle cx="72" cy="70" r="30"/>
+      <circle class="hop" cx="72" cy="70" r="5" fill="#c6ff3d" stroke="none"/>
+    </g>
+    <g stroke="#ffffff">
+      <path d="M113 10 V100 H125 A45 45 0 0 0 125 10 Z"/>
+      <path d="M180 40 V100"/>
+      <path d="M180 70 C180 52 194 40 214 40"/>
+    </g>
+    <circle cx="203" cy="97" r="7.5" fill="#ffffff" stroke="none"/>
+  </g>
+</svg>
