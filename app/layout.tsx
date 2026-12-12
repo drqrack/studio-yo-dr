@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
+import { SiteExperience } from "@/components/site/site-experience";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -8,7 +9,6 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   display: "swap",
 });
-
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -46,7 +46,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <SiteExperience />
+      </body>
     </html>
   );
 }

@@ -5,12 +5,13 @@ import {
   Gift,
   Check,
   ArrowRight,
-  Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { StudioBackdrop } from "@/components/brand/studio-backdrop";
+import { VideoBackdrop } from "@/components/brand/video-backdrop";
+import { Reveal } from "@/components/brand/reveal";
 import {
   BASE_HOURLY_PESEWAS,
   BUNDLES,
@@ -25,18 +26,52 @@ const TEAM_IMAGES: Record<string, string> = {
   spaceboy: "/brand/03-spaceboy-mixing-mastering.png",
 };
 
+// Real photos, overlaid in a corner of each team card's banner.
+const TEAM_AVATARS: Record<
+  string,
+  { src: string; corner: string; borders: string }
+> = {
+  // Only the edges facing into the card get a border (matching the card border).
+  "dr-crack": {
+    src: "/brand/profile_pic.png",
+    corner: "right-0",
+    borders: "border-b border-l border-border",
+  },
+  spaceboy: {
+    src: "/brand/spaceboy.png",
+    corner: "left-0",
+    borders: "border-b border-r border-border",
+  },
+};
+
 export default function LandingPage() {
   return (
     <>
       <Hero />
-      <HowItWorks />
-      <MeetTheTeam />
-      <Pricing />
-      <Referrals />
-      <SplitSheets />
-      <Bundles />
-      <Faq />
-      <FinalCta />
+      <Reveal>
+        <HowItWorks />
+      </Reveal>
+      <Reveal>
+        <MeetTheTeam />
+      </Reveal>
+      <Reveal>
+        <Pricing />
+      </Reveal>
+      <Reveal>
+        <Referrals />
+      </Reveal>
+      <Reveal>
+        <SplitSheets />
+      </Reveal>
+      <Reveal>
+        <Bundles />
+      </Reveal>
+      <Reveal>
+        <Faq />
+      </Reveal>
+      <Reveal>
+        <FinalCta />
+      </Reveal>
     </>
   );
 }
@@ -49,16 +84,14 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <StudioBackdrop
-        image="/brand/04-vocal-booth-recording.png"
+      <VideoBackdrop
+        poster="/brand/04-vocal-booth-recording.png"
         fade="left"
-        opacity={0.4}
-        priority
+        opacity={0.45}
       />
       <div className="container grid gap-10 py-20 md:grid-cols-2 md:items-center md:py-28">
         <div className="space-y-6">
           <Badge variant="outline" className="gap-1.5 py-1">
-            <Sparkles className="size-3.5 text-primary" />
             Beats are free. You only pay for the room.
           </Badge>
           <h1 className="text-4xl font-bold leading-[1.05] sm:text-5xl lg:text-6xl">
@@ -196,6 +229,19 @@ function MeetTheTeam() {
                   sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover"
                 />
+                {TEAM_AVATARS[m.slug] ? (
+                  <div
+                    className={`absolute top-0 ${TEAM_AVATARS[m.slug].corner} ${TEAM_AVATARS[m.slug].borders} size-24 overflow-hidden sm:size-28`}
+                  >
+                    <Image
+                      src={TEAM_AVATARS[m.slug].src}
+                      alt={m.name}
+                      fill
+                      sizes="112px"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : null}
               </div>
               <CardContent className="space-y-5 p-7">
                 <div className="flex items-start justify-between gap-4">
